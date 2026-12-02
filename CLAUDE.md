@@ -27,14 +27,19 @@ Required behavior:
 - `README.md` must say how to run the app and link to a 1-3 minute screen recording. Do not commit the video.
 - The submitted commit is tagged `a1` and must pass `./gradlew assembleDebug`. Only tag when asked.
 
-## Current state
+## Architecture
 
-The Android project has not been created yet: there is no Gradle wrapper, app module or source. The commands below apply once it exists (single `app` module). When it does, replace this section with the real architecture.
+Single `app` module, package `com.example.tictactoe`.
 
-Constraints for scaffolding:
+- `GameLogic.kt`: the rules as plain functions of the board (`currentPlayer`, `winner`, `isDraw`, `isGameOver`, `statusText`). The turn and the result are calculated from the board, never stored.
+- `MainActivity.kt`: sets the theme and holds the board, the only state, in `rememberSaveable` so rotation keeps it. It passes the board and the values calculated by `GameLogic` to `GameScreen`, and handles the cell clicks and Play again.
+- `GameScreen.kt` is stateless UI (`GameScreen`, `Board`, `Cell`): data goes in, clicks come out as lambdas. The board is 9 strings (`"X"`, `"O"` or `""`), index = row * 3 + column.
 
-- `.gitignore` is a generic Java one. Its `*.jar` rule ignores `gradle/wrapper/gradle-wrapper.jar`, which must be committed for `gradlew` to work on a fresh clone; add `!gradle/wrapper/gradle-wrapper.jar`. It also lacks `.gradle/`, `build/`, `local.properties` and `google-services.json`.
-- Verify AGP, Gradle, Kotlin and Compose versions against each other rather than assuming them.
+Version constraints:
+
+- AGP 9 compiles Kotlin itself: do not add the `org.jetbrains.kotlin.android` plugin.
+- The installed SDK is 37.0. Compose BOM `2026.11.01` requires 37.1, so the BOM stays at `2026.09.00`.
+- Keep `!gradle/wrapper/gradle-wrapper.jar` in `.gitignore`, after `*.jar`.
 
 ## Commands
 
